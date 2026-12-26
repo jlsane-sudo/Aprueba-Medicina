@@ -35,6 +35,7 @@
     @media(max-width:720px){.site-news{padding:20px}.site-news-list{max-height:280px}.site-news-item summary{padding:13px 40px 13px 14px}}
   </style>
 <style id="test-history-styles">.test-history-table{min-width:1100px}#adminTestHistory .admin-table-wrap{max-height:580px;overflow:auto}.test-history-table th{position:sticky;top:0;z-index:1;background:#fff}.test-history-table td:nth-child(4){min-width:200px}.test-history-table td:first-child{min-width:155px}.test-history-table .pill{white-space:nowrap}#answerSaveStatus button{margin-left:8px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:white;color:var(--ink);cursor:pointer}@media(max-width:760px){#adminTestHistory .admin-table-wrap{max-height:560px}.test-history-table{min-width:0;width:100%}.test-history-table thead{display:none}.test-history-table tbody{display:block}.test-history-table tr{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 8px;border-bottom:1px solid var(--line)}.test-history-table td{display:block;min-width:0!important;padding:0;border:0;overflow-wrap:anywhere}.test-history-table td:nth-child(1),.test-history-table td:nth-child(3),.test-history-table td:nth-child(4){grid-column:1/-1}.test-history-table td::before{content:attr(data-label);display:block;font-size:.7rem;font-weight:700;color:var(--muted);margin-bottom:4px}}</style>
+<style id="bch-exam-resource-styles">.bch-exam-resources{margin:18px 0;padding:16px;background:#fff;border:1px solid var(--line);border-radius:16px}.bch-exam-resources h2{margin:0 0 6px;font-size:1.28rem}.bch-exam-test{padding:14px;margin:12px 0;background:var(--soft);border-radius:12px}.bch-exam-test p,.bch-exam-resources li p{margin:6px 0 10px}.bch-exam-resources details{margin:12px 0}.bch-exam-resources summary{font-weight:700;cursor:pointer;padding:9px 0}.bch-exam-resources ul{list-style:none;padding:0;margin:6px 0}.bch-exam-resources li{border-top:1px solid var(--line);padding:10px 0}.bch-resource-links{display:flex;flex-wrap:wrap;gap:8px}.bch-resource-links a{color:var(--brand);border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-decoration:none;font-weight:600;overflow-wrap:anywhere}.bch-resource-links a:hover,.bch-resource-links a:focus-visible{background:var(--soft)}@media(max-width:500px){.bch-exam-resources{padding:12px}.bch-resource-links a{font-size:.92rem}}</style>
 </head>
 <body>
 <section id="auth" class="auth-shell">
@@ -270,11 +271,124 @@ function topicCount(id){return bank
 .filter(q=>q.topic_id===id&&q.use_in_topic!==false).length}
 function topicTestMeta(t){const n=topicCount(t.id);return n?`Test de ${Math.min(n,50)} ${n===1?'pregunta':'preguntas'}`:'Test próximamente'}
 function topicTestButton(t){return topicCount(t.id)>0?`<button data-topic-test="${t.id}">Hacer test</button>`:'<button type="button" disabled>Test en preparación</button>'}
+const BCH_EXAM_RESOURCES = [
+  {
+    "group": "exam",
+    "title": "Histología · curso 2024/25",
+    "note": "Compartido en junio de 2025 como examen teórico; 4 páginas. Autenticidad y corrección no certificadas por Uniovi.",
+    "links": [
+      [
+        "Enunciado",
+        "https://wuolah.com/apuntes/biologia-celular-e-histologia-humana/examen-teorico-histologia-24-25-examen-histologi-pdf-12123300"
+      ],
+      [
+        "Versión corregida",
+        "https://wuolah.com/apuntes/biologia-celular-e-histologia-humana/examen-teorico-histologia-24-25-examen-histologia-corregido-pdf-12123299"
+      ]
+    ]
+  },
+  {
+    "group": "exam",
+    "title": "Biología Celular e Histología · 2017",
+    "note": "Documento atribuido a Medicina de Uniovi: 27 preguntas de Biología Celular y 30 de Histología.",
+    "links": [
+      [
+        "Ver preguntas",
+        "https://www.studocu.com/es/document/universidad-de-oviedo/biologia-celular-e-histologia/biologia-celular-e-histologia/95097406"
+      ]
+    ]
+  },
+  {
+    "group": "exam",
+    "title": "Recopilación de enero de 2017",
+    "note": "10 páginas; publicada como examen anterior por un estudiante.",
+    "links": [
+      [
+        "Ver recopilación",
+        "https://www.studocu.com/es/document/universidad-de-oviedo/biologia-celular-e-histologia/examen-2017-preguntas/4771299"
+      ]
+    ]
+  },
+  {
+    "group": "exam",
+    "title": "Recopilaciones de Biología Celular (2023)",
+    "note": "Material compartido por estudiantes: 12 páginas de preguntas y 13 de respuestas comentadas. Convocatorias y respuestas no verificadas.",
+    "links": [
+      [
+        "Preguntas",
+        "https://wuolah.com/apuntes/biologia-celular-e-histologia-humana/recopilatorio-preguntas-biocel-1omed-pdf-7717008"
+      ],
+      [
+        "Respuestas y comentarios",
+        "https://wuolah.com/apuntes/biologia-celular-e-histologia-humana/recopilatorio-examenes-biocel-respuestas-y-comentarios-de-ayuda-pdf-7717007"
+      ]
+    ]
+  },
+  {
+    "group": "exam",
+    "title": "Otras recopilaciones de exámenes (2023)",
+    "note": "Archivos de 19, 8 y 26 páginas; las soluciones pueden contener errores.",
+    "links": [
+      [
+        "Biocel 1",
+        "https://wuolah.com/apuntes/biologia-celular-e-histologia-humana/examenes-biocel-1-pdf-8186973"
+      ],
+      [
+        "Biocel 2",
+        "https://wuolah.com/apuntes/biologia-celular-e-histologia-humana/examenes-biocel-2-pdf-8186972"
+      ],
+      [
+        "Preguntas corregidas",
+        "https://wuolah.com/apuntes/biologia-celular-e-histologia-humana/preguntas-de-examen-corregidas-pdf-6940173"
+      ]
+    ]
+  },
+  {
+    "group": "practice",
+    "title": "Test de Biología Celular",
+    "note": "Preparación de examen, 42 páginas. No consta que todas las preguntas sean de convocatorias reales.",
+    "links": [
+      [
+        "Ver test",
+        "https://www.studocu.com/es/document/universidad-de-oviedo/biologia-celular-e-histologia/examen-test-para-practicar-1/81130332"
+      ]
+    ]
+  },
+  {
+    "group": "practice",
+    "title": "Test de Histología",
+    "note": "Preparación de examen, 26 páginas.",
+    "links": [
+      [
+        "Ver test",
+        "https://www.studocu.com/es/document/universidad-de-oviedo/biologia-celular-e-histologia/examen-test-para-practicar-2/81130318"
+      ]
+    ]
+  },
+  {
+    "group": "practice",
+    "title": "Práctico de Biología e Histología · 2026",
+    "note": "Apuntes con fotografías de preparaciones. No es un examen anterior.",
+    "links": [
+      [
+        "Ver fotografías y apuntes",
+        "https://wuolah.com/apuntes/biologia-celular-e-histologia-humana/examen-bio-practico-2-1-pdf-14581315"
+      ]
+    ]
+  }
+];
+function bchExamQuestions(){return bank.filter(q=>q.subject==='histologia'&&q.origin==='exam_derived'&&q.status==='validated'&&q.use_in_global!==false)}
+function startBchExamTest(){const qs=bchExamQuestions();if(qs.length)startQuiz(shuffle(qs),'Histología · Test basado en exámenes anteriores','global')}
+function bchExamResources(){
+  const qs=bchExamQuestions(),rows=(group)=>BCH_EXAM_RESOURCES.filter(r=>r.group===group).map(r=>`<li><b>${esc(r.title)}</b><p class="meta">${esc(r.note)}</p><div class="bch-resource-links">${r.links.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`).join('')}</div></li>`).join('');
+  return `<section class="bch-exam-resources"><h2>Exámenes anteriores y test</h2><p class="source">Biología Celular e Histología Humana · 1.º de Medicina · Universidad de Oviedo</p><div class="bch-exam-test"><b>Test de Histología basado en preguntas de exámenes anteriores</b><p class="meta">Selección del banco validado de Aprueba Medicina; no reproduce íntegramente una convocatoria.</p><button class="primary" data-bch-exam-test ${qs.length?'':'disabled'}>${qs.length?'Hacer test de '+qs.length+' preguntas':'Test en preparación'}</button></div><details open><summary>Exámenes y recopilaciones de cursos anteriores</summary><p class="source">Documentos compartidos por estudiantes; no son publicaciones oficiales verificadas. Se abren en la plataforma de origen, que puede solicitar cuenta o suscripción.</p><ul>${rows('exam')}</ul></details><details><summary>Test de práctica y preparación con imágenes</summary><ul>${rows('practice')}</ul></details></section>`
+}
+
 function renderTests(){
  $('#testControls').innerHTML=`<div class="controls"><select id="testSubject"><option value="anatomia">Anatomía</option><option value="histologia">Biología Celular e Histología</option><option value="bioquimica">Bioquímica</option><option value="epidemiologia">Epidemiología</option><option value="fisiologia">Fisiología I</option><option value="introduccion">HICS</option><option value="genetica">Genética</option></select><select id="testCount"><option selected>50</option></select><button id="globalTest">Test global</button></div>`;
- const draw=()=>{const s=$('#testSubject').value;const globalCount=bank.filter(q=>q.subject===s&&q.use_in_global!==false).length,n=Math.min(s==='fisiologia'?100:50,globalCount),hasGlobal=globalCount>0;$('#testCount').innerHTML=`<option value="${n}" selected>${n}</option>`;$('#testTopics').innerHTML=topics.filter(t=>t.subject===s).map(t=>`<article class="topic-row"><div><b>${esc(t.title)}</b><div class="meta">${esc(t.block)} · ${topicTestMeta(t)}</div></div><div class="topic-actions"><button data-summary="${t.id}">Resumen</button><button data-pdf="${t.id}">${t.subject==='epidemiologia'?'Manual':t.subject==='fisiologia'?'Manual del tema':'PDF'}</button>${topicTestButton(t)}</div></article>`).join('');$('#globalTest').disabled=!hasGlobal;$('#globalTest').textContent=hasGlobal?`Test global de ${n} ${n===1?'pregunta':'preguntas'}`:'Test global próximamente'};$('#testSubject').onchange=draw;draw();$('#globalTest').onclick=()=>startGlobal($('#testSubject').value,Number($('#testCount').value));
+ const draw=()=>{const s=$('#testSubject').value;const globalCount=bank.filter(q=>q.subject===s&&q.use_in_global!==false).length,n=Math.min(s==='fisiologia'?100:50,globalCount),hasGlobal=globalCount>0;$('#testCount').innerHTML=`<option value="${n}" selected>${n}</option>`;$('#testTopics').innerHTML=(s==='histologia'?bchExamResources():'')+topics.filter(t=>t.subject===s).map(t=>`<article class="topic-row"><div><b>${esc(t.title)}</b><div class="meta">${esc(t.block)} · ${topicTestMeta(t)}</div></div><div class="topic-actions"><button data-summary="${t.id}">Resumen</button><button data-pdf="${t.id}">${t.subject==='epidemiologia'?'Manual':t.subject==='fisiologia'?'Manual del tema':'PDF'}</button>${topicTestButton(t)}</div></article>`).join('');$('#globalTest').disabled=!hasGlobal;$('#globalTest').textContent=hasGlobal?`Test global de ${n} ${n===1?'pregunta':'preguntas'}`:'Test global próximamente'};$('#testSubject').onchange=draw;draw();$('#globalTest').onclick=()=>startGlobal($('#testSubject').value,Number($('#testCount').value));
 }
-function openSubject(id){const s=subjects.find(x=>x.id===id),ts=topics.filter(t=>t.subject===id);showModal(`<p class="kicker">${s.code} · 1.º MEDICINA</p><h1>${esc(s.name)}</h1><p>${ts.length} temas · ${bank.filter(q=>q.subject===id&&(id!=='histologia'||q.use_in_topic!==false||q.use_in_global!==false)).length} preguntas disponibles</p>${id==='fisiologia'?'<button class="primary" onclick="openPrivatePdf(FISIOLOGIA_MANUAL_FILE,1,this,\'\')">Manual completo de Fisiología I</button><p class="source">Programa UNIOVI 2026-2027 · 17 temas revisados · preguntas sin repeticiones · test global de hasta 100.</p>':''}${id==='histologia'?'<button class="primary" data-bch-manual>Consultar manual completo · 106 páginas</button><p class="source">Los enlaces utilizan la página del visor PDF. Algunas hojas conservan la numeración de los apuntes originales.</p>':id==='epidemiologia'?'<button class="primary" onclick="window.open(\'epidemiologia-manual.html\',\'_blank\')">Consultar manual completo de Epidemiología</button><p class="source">Manual organizado según los 20 temas oficiales del curso 2026-2027.</p>':id==='introduccion'?'<button class="primary" onclick="openPrivatePdf(HICS_MANUAL_FILE,1,null,\'\')">Consultar manual completo · 63 páginas</button><p class="source">Manual único organizado en 30 temas según la asignatura 2026-2027.</p>':''}<div class="topic-list">${ts.map(t=>`<article class="topic-row"><div><b>${esc(t.title)}</b><div class="meta">${esc(t.block)} · ${topicTestMeta(t)}</div></div><div class="topic-actions"><button data-summary="${t.id}">Resumen</button><button data-pdf="${t.id}">${t.subject==='epidemiologia'?'Manual':t.subject==='fisiologia'?'Manual del tema':'PDF'}</button>${topicTestButton(t)}</div></article>`).join('')}</div>`)}
+function openSubject(id){const s=subjects.find(x=>x.id===id),ts=topics.filter(t=>t.subject===id);showModal(`<p class="kicker">${s.code} · 1.º MEDICINA</p><h1>${esc(s.name)}</h1><p>${ts.length} temas · ${bank.filter(q=>q.subject===id&&(id!=='histologia'||q.use_in_topic!==false||q.use_in_global!==false)).length} preguntas disponibles</p>${id==='fisiologia'?'<button class="primary" onclick="openPrivatePdf(FISIOLOGIA_MANUAL_FILE,1,this,\'\')">Manual completo de Fisiología I</button><p class="source">Programa UNIOVI 2026-2027 · 17 temas revisados · preguntas sin repeticiones · test global de hasta 100.</p>':''}${id==='histologia'?'<button class="primary" data-bch-manual>Consultar manual completo · 106 páginas</button><p class="source">Los enlaces utilizan la página del visor PDF. Algunas hojas conservan la numeración de los apuntes originales.</p>'+bchExamResources():id==='epidemiologia'?'<button class="primary" onclick="window.open(\'epidemiologia-manual.html\',\'_blank\')">Consultar manual completo de Epidemiología</button><p class="source">Manual organizado según los 20 temas oficiales del curso 2026-2027.</p>':id==='introduccion'?'<button class="primary" onclick="openPrivatePdf(HICS_MANUAL_FILE,1,null,\'\')">Consultar manual completo · 63 páginas</button><p class="source">Manual único organizado en 30 temas según la asignatura 2026-2027.</p>':''}<div class="topic-list">${ts.map(t=>`<article class="topic-row"><div><b>${esc(t.title)}</b><div class="meta">${esc(t.block)} · ${topicTestMeta(t)}</div></div><div class="topic-actions"><button data-summary="${t.id}">Resumen</button><button data-pdf="${t.id}">${t.subject==='epidemiologia'?'Manual':t.subject==='fisiologia'?'Manual del tema':'PDF'}</button>${topicTestButton(t)}</div></article>`).join('')}</div>`)}
 function openSummary(id){const t=topics.find(x=>x.id===id);if(!t)return;showModal(`<button class="ghost" data-open-subject="${t.subject}">← Volver</button><p class="kicker">${esc(t.block)}</p><h1>${esc(t.title)}</h1><p class="source">${sourceLabel(null,t)}</p>${t.summary?.length?`<ol class="summary-list">${t.summary.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'<p>No hay resumen disponible todavía.</p>'}<div class="topic-actions"><button data-pdf="${t.id}">${t.subject==='epidemiologia'?'Consultar manual':t.subject==='fisiologia'?'Consultar manual del tema':'Consultar PDF'}</button>${topicTestButton(t)}</div>`)}
 function openLoadingTab(){const tab=window.open('about:blank','_blank');if(tab){tab.opener=null;tab.document.title='Abriendo temario…';tab.document.body.innerHTML='<p style="font-family:sans-serif;padding:2rem">Abriendo el temario…</p>'}return tab}
 async function openPrivatePdf(file,page,button,label){if(!file){alert('Este tema todavía no tiene un PDF asociado.');return}const tab=openLoadingTab();if(button){button.disabled=true;const small=button.querySelector('small');if(small)small.textContent='Abriendo el documento…'}const {data,error}=await storage.createSignedUrl(file,300);if(error||!data?.signedUrl){if(tab)tab.close();if(button){button.disabled=false;const small=button.querySelector('small');if(small)small.textContent='No se pudo abrir. Pulsa para reintentar.'}else alert('No se pudo abrir el PDF.');return}const pageNum=Math.max(1,Number(page)||1);const url='pdf-viewer.html?file='+encodeURIComponent(data.signedUrl)+'&page='+pageNum;if(tab)tab.location.replace(url);else window.location.assign(url);if(button){button.disabled=false;const small=button.querySelector('small');if(small)small.textContent=label}}
@@ -635,7 +749,7 @@ $('#registerForm').onsubmit=async e=>{e.preventDefault();$('#authMessage').textC
 $('#toggleAuth').onclick=()=>{registerMode=!registerMode;$('#loginForm').classList.toggle('hidden',registerMode);$('#registerForm').classList.toggle('hidden',!registerMode);$('#authTitle').textContent=registerMode?'Crear cuenta':'Entrar al campus';$('#toggleAuth').textContent=registerMode?'Ya tengo cuenta':'Crear una cuenta';$('#authMessage').textContent=''}
 $('#logout').onclick=async()=>{await closeTrackedQuiz();await client.auth.signOut()};$('#modal').addEventListener('close',()=>{if(!$('#modal').open)closeTrackedQuiz()});$('#closeModal').onclick=()=>$('#modal').close();$$('.tabs button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
 $('#feedbackForm').onsubmit=async e=>{e.preventDefault();const st=$('#feedbackStatus');st.className='message';st.textContent='Enviando…';try{await submitUserFeedback($('#feedbackCategory').value,$('#feedbackMessage').value);$('#feedbackMessage').value='';st.className='okmsg';st.textContent='Mensaje enviado al administrador.';await renderMyFeedback();}catch(err){st.className='errormsg';st.textContent=err.message||'No se pudo enviar el mensaje.';}};
-document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-bch-manual'))openPublicPdf(BCH_MANUAL_FILE,1,null,'');if(b.dataset.openSubject)openSubject(b.dataset.openSubject);if(b.dataset.summary)openSummary(b.dataset.summary);if(b.dataset.pdf)openPdf(b.dataset.pdf);if(b.dataset.topicTest)startTopic(b.dataset.topicTest);if(b.dataset.answer!==undefined)answer(Number(b.dataset.answer));if(b.dataset.adminPane)switchAdminPane(b.dataset.adminPane);if(b.dataset.readerUser)changeReaderAccess(b.dataset.readerUser,b.dataset.readerAction);if(b.dataset.userEdit)openUserEditor(b.dataset.userEdit);if(b.dataset.userToggle)toggleAdminUser(b.dataset.userToggle,b.dataset.userAction);if(b.dataset.userReset)resetAdminUser(b.dataset.userReset);if(b.dataset.userDelete)deleteAdminUser(b.dataset.userDelete);if(b.dataset.questionEdit)openQuestionEditor(b.dataset.questionEdit);if(b.dataset.questionCopy)openQuestionEditor(b.dataset.questionCopy,true);if(b.dataset.questionDelete)deleteQuestion(b.dataset.questionDelete);if(b.dataset.materialDelete)deleteMaterial(b.dataset.materialDelete);if(b.dataset.topicMove)moveTopic(b.dataset.topicMove,b.dataset.dir);if(b.dataset.feedbackNote)saveFeedbackNote(Number(b.dataset.feedbackNote));if(b.dataset.feedbackId&&b.dataset.feedbackStatus&&profile?.role==='admin'){b.disabled=true;const upd={status:b.dataset.feedbackStatus};if(b.dataset.feedbackStatus==='resolved')upd.resolved_at=new Date().toISOString();const {error}=await client.from('user_feedback').update(upd).eq('id',Number(b.dataset.feedbackId));if(error){alert(error.message);b.disabled=false}else{await renderAdminInbox();await refreshAdminCount()}}});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-bch-exam-test'))startBchExamTest();if(b.hasAttribute('data-bch-manual'))openPublicPdf(BCH_MANUAL_FILE,1,null,'');if(b.dataset.openSubject)openSubject(b.dataset.openSubject);if(b.dataset.summary)openSummary(b.dataset.summary);if(b.dataset.pdf)openPdf(b.dataset.pdf);if(b.dataset.topicTest)startTopic(b.dataset.topicTest);if(b.dataset.answer!==undefined)answer(Number(b.dataset.answer));if(b.dataset.adminPane)switchAdminPane(b.dataset.adminPane);if(b.dataset.readerUser)changeReaderAccess(b.dataset.readerUser,b.dataset.readerAction);if(b.dataset.userEdit)openUserEditor(b.dataset.userEdit);if(b.dataset.userToggle)toggleAdminUser(b.dataset.userToggle,b.dataset.userAction);if(b.dataset.userReset)resetAdminUser(b.dataset.userReset);if(b.dataset.userDelete)deleteAdminUser(b.dataset.userDelete);if(b.dataset.questionEdit)openQuestionEditor(b.dataset.questionEdit);if(b.dataset.questionCopy)openQuestionEditor(b.dataset.questionCopy,true);if(b.dataset.questionDelete)deleteQuestion(b.dataset.questionDelete);if(b.dataset.materialDelete)deleteMaterial(b.dataset.materialDelete);if(b.dataset.topicMove)moveTopic(b.dataset.topicMove,b.dataset.dir);if(b.dataset.feedbackNote)saveFeedbackNote(Number(b.dataset.feedbackNote));if(b.dataset.feedbackId&&b.dataset.feedbackStatus&&profile?.role==='admin'){b.disabled=true;const upd={status:b.dataset.feedbackStatus};if(b.dataset.feedbackStatus==='resolved')upd.resolved_at=new Date().toISOString();const {error}=await client.from('user_feedback').update(upd).eq('id',Number(b.dataset.feedbackId));if(error){alert(error.message);b.disabled=false}else{await renderAdminInbox();await refreshAdminCount()}}});
 client.auth.onAuthStateChange((event,session)=>{testSessionToken=session?.access_token||null;if(session)signedIn(session);else signedOut()});
 client.auth.getSession().then(({data})=>{testSessionToken=data.session?.access_token||null;return data.session?signedIn(data.session):signedOut()});
 </script>
