@@ -271,119 +271,14 @@ function topicCount(id){return bank
 .filter(q=>q.topic_id===id&&q.use_in_topic!==false).length}
 function topicTestMeta(t){const n=topicCount(t.id);return n?`Test de ${Math.min(n,50)} ${n===1?'pregunta':'preguntas'}`:'Test próximamente'}
 function topicTestButton(t){return topicCount(t.id)>0?`<button data-topic-test="${t.id}">Hacer test</button>`:'<button type="button" disabled>Test en preparación</button>'}
-const BCH_EXAM_RESOURCES = [
-  {
-    "group": "exam",
-    "title": "Histología · curso 2024/25",
-    "note": "Compartido en junio de 2025 como examen teórico; 4 páginas. Autenticidad y corrección no certificadas por Uniovi.",
-    "links": [
-      [
-        "Enunciado",
-        "https://wuolah.com/apuntes/biologia-celular-e-histologia-humana/examen-teorico-histologia-24-25-examen-histologi-pdf-12123300"
-      ],
-      [
-        "Versión corregida",
-        "https://wuolah.com/apuntes/biologia-celular-e-histologia-humana/examen-teorico-histologia-24-25-examen-histologia-corregido-pdf-12123299"
-      ]
-    ]
-  },
-  {
-    "group": "exam",
-    "title": "Biología Celular e Histología · 2017",
-    "note": "Documento atribuido a Medicina de Uniovi: 27 preguntas de Biología Celular y 30 de Histología.",
-    "links": [
-      [
-        "Ver preguntas",
-        "https://www.studocu.com/es/document/universidad-de-oviedo/biologia-celular-e-histologia/biologia-celular-e-histologia/95097406"
-      ]
-    ]
-  },
-  {
-    "group": "exam",
-    "title": "Recopilación de enero de 2017",
-    "note": "10 páginas; publicada como examen anterior por un estudiante.",
-    "links": [
-      [
-        "Ver recopilación",
-        "https://www.studocu.com/es/document/universidad-de-oviedo/biologia-celular-e-histologia/examen-2017-preguntas/4771299"
-      ]
-    ]
-  },
-  {
-    "group": "exam",
-    "title": "Recopilaciones de Biología Celular (2023)",
-    "note": "Material compartido por estudiantes: 12 páginas de preguntas y 13 de respuestas comentadas. Convocatorias y respuestas no verificadas.",
-    "links": [
-      [
-        "Preguntas",
-        "https://wuolah.com/apuntes/biologia-celular-e-histologia-humana/recopilatorio-preguntas-biocel-1omed-pdf-7717008"
-      ],
-      [
-        "Respuestas y comentarios",
-        "https://wuolah.com/apuntes/biologia-celular-e-histologia-humana/recopilatorio-examenes-biocel-respuestas-y-comentarios-de-ayuda-pdf-7717007"
-      ]
-    ]
-  },
-  {
-    "group": "exam",
-    "title": "Otras recopilaciones de exámenes (2023)",
-    "note": "Archivos de 19, 8 y 26 páginas; las soluciones pueden contener errores.",
-    "links": [
-      [
-        "Biocel 1",
-        "https://wuolah.com/apuntes/biologia-celular-e-histologia-humana/examenes-biocel-1-pdf-8186973"
-      ],
-      [
-        "Biocel 2",
-        "https://wuolah.com/apuntes/biologia-celular-e-histologia-humana/examenes-biocel-2-pdf-8186972"
-      ],
-      [
-        "Preguntas corregidas",
-        "https://wuolah.com/apuntes/biologia-celular-e-histologia-humana/preguntas-de-examen-corregidas-pdf-6940173"
-      ]
-    ]
-  },
-  {
-    "group": "practice",
-    "title": "Test de Biología Celular",
-    "note": "Preparación de examen, 42 páginas. No consta que todas las preguntas sean de convocatorias reales.",
-    "links": [
-      [
-        "Ver test",
-        "https://www.studocu.com/es/document/universidad-de-oviedo/biologia-celular-e-histologia/examen-test-para-practicar-1/81130332"
-      ]
-    ]
-  },
-  {
-    "group": "practice",
-    "title": "Test de Histología",
-    "note": "Preparación de examen, 26 páginas.",
-    "links": [
-      [
-        "Ver test",
-        "https://www.studocu.com/es/document/universidad-de-oviedo/biologia-celular-e-histologia/examen-test-para-practicar-2/81130318"
-      ]
-    ]
-  },
-  {
-    "group": "practice",
-    "title": "Práctico de Biología e Histología · 2026",
-    "note": "Apuntes con fotografías de preparaciones. No es un examen anterior.",
-    "links": [
-      [
-        "Ver fotografías y apuntes",
-        "https://wuolah.com/apuntes/biologia-celular-e-histologia-humana/examen-bio-practico-2-1-pdf-14581315"
-      ]
-    ]
-  }
-];
-function bchExamQuestions(){return bank.filter(q=>q.subject==='histologia'&&q.origin==='exam_derived'&&q.status==='validated'&&q.use_in_global!==false)}
-function startBchExamTest(){const qs=bchExamQuestions();if(qs.length)startQuiz(shuffle(qs),'Histología · Test basado en exámenes anteriores','global')}
-function bchExamResources(){
-  const qs=bchExamQuestions(),rows=(group)=>BCH_EXAM_RESOURCES.filter(r=>r.group===group).map(r=>`<li><b>${esc(r.title)}</b><p class="meta">${esc(r.note)}</p><div class="bch-resource-links">${r.links.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`).join('')}</div></li>`).join('');
-  return `<section class="bch-exam-resources"><h2>Exámenes anteriores y test</h2><p class="source">Biología Celular e Histología Humana · 1.º de Medicina · Universidad de Oviedo</p><div class="bch-exam-test"><b>Test de Histología basado en preguntas de exámenes anteriores</b><p class="meta">Selección del banco validado de Aprueba Medicina; no reproduce íntegramente una convocatoria.</p><button class="primary" data-bch-exam-test ${qs.length?'':'disabled'}>${qs.length?'Hacer test de '+qs.length+' preguntas':'Test en preparación'}</button></div><details open><summary>Exámenes y recopilaciones de cursos anteriores</summary><p class="source">Documentos compartidos por estudiantes; no son publicaciones oficiales verificadas. Se abren en la plataforma de origen, que puede solicitar cuenta o suscripción.</p><ul>${rows('exam')}</ul></details><details><summary>Test de práctica y preparación con imágenes</summary><ul>${rows('practice')}</ul></details></section>`
+function bchExamQuestions(){
+  return bank.filter(q=>q.subject==='histologia'&&q.origin==='exam_derived'&&q.status==='validated'&&q.use_in_global!==false&&/^wuolah-histo-24-25-q\d+$/.test(q.external_key||'')).sort((a,b)=>Number(a.external_key.split('-q').pop())-Number(b.external_key.split('-q').pop()))
 }
-
+function startBchExamTest(){const qs=bchExamQuestions();if(qs.length)startQuiz(qs,'Histología · Examen 2024/25 (selección validada)','global')}
+function bchExamResources(){
+  const qs=bchExamQuestions();
+  return `<section class="bch-exam-resources"><h2>Exámenes de cursos anteriores</h2><p class="source">Biología Celular e Histología Humana · 1.º de Medicina · Universidad de Oviedo</p><div class="bch-exam-test"><b>Histología · examen teórico 2024/25</b><p class="meta">Selección adaptada de ${qs.length} de las 35 preguntas de la parte de Histología, validadas y ordenadas según el examen de origen. Se realiza y corrige aquí, sin salir del campus.</p><button class="primary" data-bch-exam-test ${qs.length?'':'disabled'}>${qs.length?'Hacer examen · '+qs.length+' preguntas':'Examen en preparación'}</button></div></section>`
+}
 function renderTests(){
  $('#testControls').innerHTML=`<div class="controls"><select id="testSubject"><option value="anatomia">Anatomía</option><option value="histologia">Biología Celular e Histología</option><option value="bioquimica">Bioquímica</option><option value="epidemiologia">Epidemiología</option><option value="fisiologia">Fisiología I</option><option value="introduccion">HICS</option><option value="genetica">Genética</option></select><select id="testCount"><option selected>50</option></select><button id="globalTest">Test global</button></div>`;
  const draw=()=>{const s=$('#testSubject').value;const globalCount=bank.filter(q=>q.subject===s&&q.use_in_global!==false).length,n=Math.min(s==='fisiologia'?100:50,globalCount),hasGlobal=globalCount>0;$('#testCount').innerHTML=`<option value="${n}" selected>${n}</option>`;$('#testTopics').innerHTML=(s==='histologia'?bchExamResources():'')+topics.filter(t=>t.subject===s).map(t=>`<article class="topic-row"><div><b>${esc(t.title)}</b><div class="meta">${esc(t.block)} · ${topicTestMeta(t)}</div></div><div class="topic-actions"><button data-summary="${t.id}">Resumen</button><button data-pdf="${t.id}">${t.subject==='epidemiologia'?'Manual':t.subject==='fisiologia'?'Manual del tema':'PDF'}</button>${topicTestButton(t)}</div></article>`).join('');$('#globalTest').disabled=!hasGlobal;$('#globalTest').textContent=hasGlobal?`Test global de ${n} ${n===1?'pregunta':'preguntas'}`:'Test global próximamente'};$('#testSubject').onchange=draw;draw();$('#globalTest').onclick=()=>startGlobal($('#testSubject').value,Number($('#testCount').value));
